@@ -232,6 +232,26 @@ body:has(#opening:not(.hidden)) .quick-nav { visibility: hidden; }
 .photo-album .moments-slider { margin: 18px auto 8px; }
 .photo-album .moments-track { touch-action: pan-y; }
 .album-count { margin: 8px auto 20px; }
+</style><style>
+.env-letter { background: transparent; border: 0; }
+.letter-monogram { width: min(65%, 170px); height: 160px; object-fit: cover; }
+.envelope.open .env-letter { transform: translateY(-125px); }
+.site-header { position: relative; background: var(--deep); }
+.hero { display: block; min-height: 0; padding: 0; background: var(--cream); color: var(--deep); }
+.hero-portrait { display: block; width: 100%; height: auto; max-height: 65svh; object-fit: cover; object-position: center 40%; }
+.hero .hero-content { max-width: 720px; margin: auto; padding: 30px 18px 40px; text-shadow: none; }
+.hero .eyebrow { color: var(--deep); }
+.hero h1 { font-size: clamp(42px, 10vw, 76px); }
+.hero h1 span { color: #84683a; }
+.hero h1 br { display: none; }
+.quick-nav { width: min(100% - 20px, 420px); justify-content: space-around; border-radius: 14px; background: #fffefbf2; backdrop-filter: blur(12px); }
+.quick-nav a { min-width: 0; flex: 1; gap: 2px; padding: 5px 2px; font-size: .68rem; border-radius: 8px; }
+.quick-nav svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.album-count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.slide-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 1px; margin: 8px auto 20px; }
+.slide-dots button { padding: 0; border: 0; background: transparent; width: 21px; height: 32px; display: grid; place-items: center; }
+.slide-dots button::after { content: ''; display: block; width: 8px; height: 8px; border-radius: 50%; background: #aebda8; }
+.slide-dots button[aria-current="true"]::after { background: var(--deep); width: 11px; height: 11px; }
 </style></head><body>
 <style>
 #fireworksCanvas {
@@ -247,9 +267,9 @@ body:has(#opening:not(.hidden)) .quick-nav { visibility: hidden; }
 <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
 
 
-<div id="opening" role="dialog" aria-modal="true" aria-label="Open wedding invitation"><div class="open-inner"><div class="eyebrow">You are cordially invited</div><h2>To a celebration of love</h2><div class="envelope" id="envelope" aria-hidden="true"><div class="env-back"></div><div class="env-letter"><img class="letter-monogram" src="monogram.png" alt="J &amp; M, February 6, 2027"></div><div class="env-front"></div><div class="env-flap"></div><div class="wax">❦</div></div><button id="openInvitation" type="button">Open Invitation ✧</button><p class="opening-hint">A special day. A beautiful beginning.</p></div></div>
+<div id="opening" role="dialog" aria-modal="true" aria-label="Open wedding invitation"><div class="open-inner"><div class="eyebrow">You are cordially invited</div><h2>To a celebration of love</h2><div class="envelope" id="envelope" aria-hidden="true"><div class="env-back"></div><div class="env-letter"><img class="letter-monogram" src="envelope-letter.png" alt="J &amp; M, February 6, 2027"></div><div class="env-front"></div><div class="env-flap"></div><div class="wax">❦</div></div><button id="openInvitation" type="button">Open Invitation ✧</button><p class="opening-hint">A special day. A beautiful beginning.</p></div></div>
 <header class="site-header"><div class="brand">RAYRE <span style="font-weight:400">DIGITAL INVITATIONS</span></div><button type="button" id="musicButton" class="music" aria-pressed="false">♫ Music Off</button></header>
-<main id="mainContent"><section class="hero"><div class="hero-content"><div class="eyebrow">Together with their families</div><h1>Jeremy <span>&</span><br>Marjorie</h1><div class="line"></div><p style="letter-spacing:2px">JOYFULLY INVITE YOU TO THEIR WEDDING</p><p class="date">SATURDAY · FEBRUARY 6, 2027 · 4:00 PM</p><a class="btn" href="#rsvp">Kindly RSVP</a></div></section>
+<main id="mainContent"><section class="hero"><img class="hero-portrait" src="main-photo.jpg" alt="Jeremy and Marjorie together on the staircase"><div class="hero-content"><div class="eyebrow">Together with their families</div><h1>Jeremy <span>&</span><br>Marjorie</h1><div class="line"></div><p style="letter-spacing:2px">JOYFULLY INVITE YOU TO THEIR WEDDING</p><p class="date">SATURDAY · FEBRUARY 6, 2027 · 4:00 PM</p><a class="btn" href="#rsvp">Kindly RSVP</a></div></section>
 <section class="section botanical"><div class="eyebrow">The beginning of forever</div><h2>Our Forever Begins</h2><div class="ornament">❦</div><p>With grateful hearts and the love of our families, we invite you to witness our vows and share in a celebration of love, laughter, and beautiful memories.</p><div class="countdown" aria-label="Wedding countdown"><div><strong id="days">—</strong><small>DAYS</small></div><div><strong id="hours">—</strong><small>HOURS</small></div><div><strong id="minutes">—</strong><small>MINUTES</small></div><div><strong id="seconds">—</strong><small>SECONDS</small></div></div><p id="countdownMessage" class="note">Counting down to our special day</p></section>
 <section class="section alt"><div class="eyebrow">The story of us</div><h2>Our Love Story</h2><div class="story">
 <div class="story-slider"><div class="story-track">
@@ -257,7 +277,7 @@ body:has(#opening:not(.hidden)) .quick-nav { visibility: hidden; }
 </div></div>
 <div class="story-copy"><p>On August 26, 2025, Jerms made Majo’s birthday even more unforgettable by asking her to spend forever with him. With a heartfelt “yes,” she embraced the promise of a lifetime together, filled with love, adventures, and countless moments of choosing each other.</p>
 <p>What began as a simple connection blossomed into a love that felt like home—one that brought comfort, joy, and a beautiful sense of belonging.</p></div></div>
-<details class="photo-album">
+<details class="photo-album" open>
 <summary>Engagement <span>6 photos</span></summary>
 <div class="moments-slider" data-album role="group" aria-label="Engagement photos">
 <div class="moments-track"><a class="photo" href="engagement-01.webp" aria-label="Enlarge engagement photo 1"><img src="engagement-01.webp" loading="lazy" alt="Engagement photo 1"></a>
@@ -271,7 +291,7 @@ body:has(#opening:not(.hidden)) .quick-nav { visibility: hidden; }
 </div>
 <p class="album-count" aria-live="polite"></p>
 </details>
-<details class="photo-album">
+<details class="photo-album" open>
 <summary>Civil Wedding <span>14 photos</span></summary>
 <div class="moments-slider" data-album role="group" aria-label="Civil Wedding photos">
 <div class="moments-track"><a class="photo" href="civil-01.webp" aria-label="Enlarge civil wedding photo 1"><img src="civil-01.webp" loading="lazy" alt="Civil wedding photo 1"></a>
@@ -297,8 +317,8 @@ body:has(#opening:not(.hidden)) .quick-nav { visibility: hidden; }
 <article class="detail" id="wedding-location"><h3>Garden Ceremony</h3><p><strong>Saturday, February 6, 2027 at 4:00 PM</strong><br>Alora Countryside Garden<br>Alfonso, Cavite</p><a class="btn outline" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Alora+Countryside+Garden+Alfonso+Cavite">View Map</a></article>
 <article class="detail"><h3>Pavilion Reception</h3><p>The reception will follow the garden ceremony at the pavilion.</p><a class="btn outline" href="#rsvp">Confirm Attendance</a></article>
 </div></section>
-<section class="section alt"><h2>Wedding Timeline</h2><img class="wedding-guide" src="timeline.png" loading="lazy" alt="4:00 PM Ceremony. 4:45 PM Photos, refreshments and socializing. 6:00 PM Dinner and speeches. 8:45 PM Send Off, farewell to the newlyweds."></section>
-<section class="section"><h2>Our Moments</h2><details class="photo-album">
+<section class="section alt"><h2 id="wedding-timeline">Wedding Timeline</h2><img class="wedding-guide" src="timeline.png" loading="lazy" alt="4:00 PM Ceremony. 4:45 PM Photos, refreshments and socializing. 6:00 PM Dinner and speeches. 8:45 PM Send Off, farewell to the newlyweds."></section>
+<section class="section"><h2>Our Moments</h2><details class="photo-album" open>
 <summary>Selfies <span>4 photos</span></summary>
 <div class="moments-slider" data-album role="group" aria-label="Our Moments photos">
 <div class="moments-track"><a class="photo" href="selfie-01.webp" aria-label="Enlarge selfie 1"><img src="selfie-01.webp" loading="lazy" alt="Selfie 1"></a>
@@ -325,9 +345,11 @@ body:has(#opening:not(.hidden)) .quick-nav { visibility: hidden; }
 <section class="section alt botanical"><h2>Wedding Gifts</h2><p>Your presence is the best gift. If you would like to give a monetary gift, you may use the QR code below.</p><details class="gift-details"><summary>Show gift QR code</summary><img class="gift-qr" src="gift-qr.webp" loading="lazy" alt="MariBank InstaPay QR code for Marjorie Anne Ojas"></details></section>
 <section class="section alt botanical" id="rsvp"><div class="eyebrow">The favor of a reply</div><h2>Kindly RSVP</h2><p>Your presence would mean so much to us. Please let us know if you can join our celebration.</p><form class="rsvp-form" id="rsvpForm"><label for="guestName">Full name *</label><input id="guestName" name="guestName" maxlength="100" autocomplete="name" required placeholder="Your full name"><label for="attendance">Will you attend? *</label><select id="attendance" name="attendance" required><option value="">Select response</option><option value="Yes">Joyfully accepts</option><option value="No">Regretfully declines</option></select><label for="guestCount">Number of invited guests attending (including you) *</label><input id="guestCount" name="guestCount" type="number" min="1" max="10" value="1" required><label for="message">Message for the couple (optional)</label><textarea id="message" name="message" maxlength="500" placeholder="Your warm wishes..."></textarea><button type="submit">Send My RSVP</button><p class="note" id="rsvpHint">Your response will be submitted to the event organizer.</p><p id="rsvpStatus" role="status" aria-live="polite"></p></form></section></main>
 <nav class="quick-nav" aria-label="Wedding shortcuts">
-  <a href="#wedding-details">Details</a>
-  <a href="#wedding-location">Location</a>
-  <a href="#rsvp">RSVP</a>
+<a href="#wedding-details"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14v16H5z M8 8h8 M8 12h8 M8 16h5"/></svg><span>Details</span></a>
+<a href="#wedding-timeline"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16v15H4z M8 3v6 M16 3v6 M4 11h16 M8 16l2 2 5-5"/></svg><span>Timeline</span></a>
+<a href="#photo-albums"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-8-4.8-8-10a4.5 4.5 0 0 1 8-2.8 4.5 4.5 0 0 1 8 2.8c0 5.2-8 10-8 10z"/></svg><span>Photos</span></a>
+<a href="#wedding-location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s6-6 6-11a6 6 0 1 0-12 0c0 5 6 11 6 11z M12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg><span>Location</span></a>
+<a href="#rsvp"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg><span>RSVP</span></a>
 </nav>
 <footer>MADE WITH LOVE BY <strong>RAYRE PRINTS & PARTY NEEDS</strong><br>Digital Invitations · Jeremy & Marjorie</footer><div class="lightbox" id="lightbox" role="dialog" aria-label="Photo viewer"><button type="button" id="closeLightbox">Close ✕</button><img id="lightboxImage" alt="Enlarged couple photo"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script>
@@ -502,11 +524,26 @@ document.querySelectorAll('[data-album]').forEach(album => {
   const counter = album.closest('details').querySelector('.album-count');
   const slides = [...track.querySelectorAll('.photo')];
   let current = 0;
+  const pagination = document.createElement('div');
+  pagination.className = 'slide-dots';
+  pagination.setAttribute('role', 'group');
+  pagination.setAttribute('aria-label', album.getAttribute('aria-label') + ' slide controls');
+  album.after(pagination);
+  const dots = slides.map((_, index) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', 'Show photo ' + (index + 1));
+    dot.addEventListener('click', () => showSlide(index));
+    pagination.append(dot);
+    return dot;
+  });
 
   function showSlide(index) {
     current = (index + slides.length) % slides.length;
     slides.forEach((slide, index) => {
       slide.tabIndex = index === current ? 0 : -1;
+      slide.setAttribute('aria-hidden', String(index !== current));
+      dots[index].setAttribute('aria-current', String(index === current));
     });
     counter.textContent = (current + 1) + ' / ' + slides.length;
     track.style.transform =
