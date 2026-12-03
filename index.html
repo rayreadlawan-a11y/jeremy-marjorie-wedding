@@ -225,6 +225,13 @@ body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .quick-nav a:focus-visible { outline: 2px solid #765c2e; outline-offset: 2px; }
 body:has(#opening:not(.hidden)) .quick-nav { visibility: hidden; }
 #wedding-details, #wedding-location, #rsvp { scroll-margin-top: 16px; }
+</style><style>
+.photo-album { max-width: 650px; margin: 16px auto; }
+.photo-album summary { cursor: pointer; padding: 16px; text-align: left; background: var(--ivory); border: 1px solid #cbd8c5; border-radius: 5px; color: var(--deep); font-size: 1.1rem; font-weight: 600; }
+.photo-album summary span { float: right; font-size: .875rem; font-weight: 400; }
+.photo-album .moments-slider { margin: 18px auto 8px; }
+.photo-album .moments-track { touch-action: pan-y; }
+.album-count { margin: 8px auto 20px; }
 </style></head><body>
 <style>
 #fireworksCanvas {
@@ -250,13 +257,24 @@ body:has(#opening:not(.hidden)) .quick-nav { visibility: hidden; }
 </div></div>
 <div class="story-copy"><p>On August 26, 2025, Jerms made Majo’s birthday even more unforgettable by asking her to spend forever with him. With a heartfelt “yes,” she embraced the promise of a lifetime together, filled with love, adventures, and countless moments of choosing each other.</p>
 <p>What began as a simple connection blossomed into a love that felt like home—one that brought comfort, joy, and a beautiful sense of belonging.</p></div></div>
-<h3>Engagement</h3><div class="wedding-gallery"><a class="photo" href="engagement-01.webp" aria-label="Enlarge engagement photo 1"><img src="engagement-01.webp" loading="lazy" alt="Engagement photo 1"></a>
+<details class="photo-album">
+<summary>Engagement <span>6 photos</span></summary>
+<div class="moments-slider" data-album role="group" aria-label="Engagement photos">
+<div class="moments-track"><a class="photo" href="engagement-01.webp" aria-label="Enlarge engagement photo 1"><img src="engagement-01.webp" loading="lazy" alt="Engagement photo 1"></a>
 <a class="photo" href="engagement-02.webp" aria-label="Enlarge engagement photo 2"><img src="engagement-02.webp" loading="lazy" alt="Engagement photo 2"></a>
 <a class="photo" href="engagement-03.webp" aria-label="Enlarge engagement photo 3"><img src="engagement-03.webp" loading="lazy" alt="Engagement photo 3"></a>
 <a class="photo" href="engagement-04.webp" aria-label="Enlarge engagement photo 4"><img src="engagement-04.webp" loading="lazy" alt="Engagement photo 4"></a>
 <a class="photo" href="engagement-05.webp" aria-label="Enlarge engagement photo 5"><img src="engagement-05.webp" loading="lazy" alt="Engagement photo 5"></a>
 <a class="photo" href="engagement-06.webp" aria-label="Enlarge engagement photo 6"><img src="engagement-06.webp" loading="lazy" alt="Engagement photo 6"></a></div>
-<h3>Civil Wedding</h3><div class="wedding-gallery"><a class="photo" href="civil-01.webp" aria-label="Enlarge civil wedding photo 1"><img src="civil-01.webp" loading="lazy" alt="Civil wedding photo 1"></a>
+<button type="button" class="moments-prev" aria-label="Previous photo">❮</button>
+<button type="button" class="moments-next" aria-label="Next photo">❯</button>
+</div>
+<p class="album-count" aria-live="polite"></p>
+</details>
+<details class="photo-album">
+<summary>Civil Wedding <span>14 photos</span></summary>
+<div class="moments-slider" data-album role="group" aria-label="Civil Wedding photos">
+<div class="moments-track"><a class="photo" href="civil-01.webp" aria-label="Enlarge civil wedding photo 1"><img src="civil-01.webp" loading="lazy" alt="Civil wedding photo 1"></a>
 <a class="photo" href="civil-02.webp" aria-label="Enlarge civil wedding photo 2"><img src="civil-02.webp" loading="lazy" alt="Civil wedding photo 2"></a>
 <a class="photo" href="civil-03.webp" aria-label="Enlarge civil wedding photo 3"><img src="civil-03.webp" loading="lazy" alt="Civil wedding photo 3"></a>
 <a class="photo" href="civil-04.webp" aria-label="Enlarge civil wedding photo 4"><img src="civil-04.webp" loading="lazy" alt="Civil wedding photo 4"></a>
@@ -269,20 +287,29 @@ body:has(#opening:not(.hidden)) .quick-nav { visibility: hidden; }
 <a class="photo" href="civil-11.webp" aria-label="Enlarge civil wedding photo 11"><img src="civil-11.webp" loading="lazy" alt="Civil wedding photo 11"></a>
 <a class="photo" href="civil-12.webp" aria-label="Enlarge civil wedding photo 12"><img src="civil-12.webp" loading="lazy" alt="Civil wedding photo 12"></a>
 <a class="photo" href="civil-13.webp" aria-label="Enlarge civil wedding photo 13"><img src="civil-13.webp" loading="lazy" alt="Civil wedding photo 13"></a>
-<a class="photo" href="civil-14.webp" aria-label="Enlarge civil wedding photo 14"><img src="civil-14.webp" loading="lazy" alt="Civil wedding photo 14"></a></div></section>
+<a class="photo" href="civil-14.webp" aria-label="Enlarge civil wedding photo 14"><img src="civil-14.webp" loading="lazy" alt="Civil wedding photo 14"></a></div>
+<button type="button" class="moments-prev" aria-label="Previous photo">❮</button>
+<button type="button" class="moments-next" aria-label="Next photo">❯</button>
+</div>
+<p class="album-count" aria-live="polite"></p>
+</details></section>
 <section class="section botanical" id="wedding-details"><h2>Wedding Details</h2><div class="details">
 <article class="detail" id="wedding-location"><h3>Garden Ceremony</h3><p><strong>Saturday, February 6, 2027 at 4:00 PM</strong><br>Alora Countryside Garden<br>Alfonso, Cavite</p><a class="btn outline" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Alora+Countryside+Garden+Alfonso+Cavite">View Map</a></article>
 <article class="detail"><h3>Pavilion Reception</h3><p>The reception will follow the garden ceremony at the pavilion.</p><a class="btn outline" href="#rsvp">Confirm Attendance</a></article>
 </div></section>
 <section class="section alt"><h2>Wedding Timeline</h2><img class="wedding-guide" src="timeline.png" loading="lazy" alt="4:00 PM Ceremony. 4:45 PM Photos, refreshments and socializing. 6:00 PM Dinner and speeches. 8:45 PM Send Off, farewell to the newlyweds."></section>
-<section class="section"><h2>Our Moments</h2><div class="moments-slider" id="momentsSlider">
-<div class="moments-track" id="momentsTrack"><a class="photo" href="selfie-01.webp" aria-label="Enlarge selfie 1"><img src="selfie-01.webp" loading="lazy" alt="Selfie 1"></a>
+<section class="section"><h2>Our Moments</h2><details class="photo-album">
+<summary>Selfies <span>4 photos</span></summary>
+<div class="moments-slider" data-album role="group" aria-label="Our Moments photos">
+<div class="moments-track"><a class="photo" href="selfie-01.webp" aria-label="Enlarge selfie 1"><img src="selfie-01.webp" loading="lazy" alt="Selfie 1"></a>
 <a class="photo" href="selfie-02.webp" aria-label="Enlarge selfie 2"><img src="selfie-02.webp" loading="lazy" alt="Selfie 2"></a>
 <a class="photo" href="selfie-03.webp" aria-label="Enlarge selfie 3"><img src="selfie-03.webp" loading="lazy" alt="Selfie 3"></a>
 <a class="photo" href="selfie-04.webp" aria-label="Enlarge selfie 4"><img src="selfie-04.webp" loading="lazy" alt="Selfie 4"></a></div>
-<button type="button" class="moments-prev" id="momentsPrev" aria-label="Previous selfie">❮</button>
-<button type="button" class="moments-next" id="momentsNext" aria-label="Next selfie">❯</button>
-</div></section>
+<button type="button" class="moments-prev" aria-label="Previous photo">❮</button>
+<button type="button" class="moments-next" aria-label="Next photo">❯</button>
+</div>
+<p class="album-count" aria-live="polite"></p>
+</details></section>
 <section class="section alt botanical"><h2>Dress Code</h2><p>Elegant &amp; natural. We kindly ask guests to reserve white, ivory, and cream for the bride.</p><img class="wedding-guide" src="dress-code.webp" loading="lazy" alt="Dress code guide with green and teal color palette, dresses, and collared shirts with trousers."></section>
 <section class="section"><h2>Wedding Entourage</h2><div class="details">
 <article class="detail"><h3>Matron of Honor</h3><ul class="names"><li>Dianne Urbano</li></ul></article><article class="detail"><h3>Bridesmaids</h3><ul class="names"><li>Jane Tabiano</li><li>Merr Ann Fabros</li></ul></article><article class="detail"><h3>Groomsmaids</h3><ul class="names"><li>Sarah Chuateco</li><li>Regina Carmelo</li><li>Glory Jae Ramirez</li></ul></article><article class="detail"><h3>Ninong</h3><ul class="names"><li>Rene Garcia</li><li>Joy Garcia</li><li>Boying Garcia</li><li>Jun Almariego</li><li>Leo Masuli</li><li>Nicanor Ramos Jr.</li><li>Zarino Santos</li><li>Vic Baluyot*</li><li>Leonardo Fuentes*</li><li>Anselmo Bolena*</li></ul></article><article class="detail"><h3>Ninang</h3><ul class="names"><li>Grace Garcia</li><li>Lyn Garcia</li><li>Joan Garcia</li><li>Beth Almariego</li><li>Helen Masuli</li><li>Kris Aclan</li><li>Maria Cristina Baluyot*</li><li>Vivian Fuentes*</li><li>Merlita Bolena</li></ul></article>
@@ -323,11 +350,12 @@ musicButton.addEventListener('click',async()=>{
     musicButton.textContent='♫ Music On';
     musicButton.setAttribute('aria-pressed','true');
   }catch(err){
-    alert('Music error: '+err.name+' - '+err.message);
+    musicButton.textContent = err.name === 'NotSupportedError' ? '♫ Music unavailable' : '♫ Tap to play';
+    musicButton.setAttribute('aria-pressed', 'false');
     console.error(err);
   }
 });
-audio.preload='auto';audio.loop=true;audio.volume=.35;
+audio.preload='metadata';audio.loop=true;audio.volume=.35;
 
 let autoScrollTimer = null;
 let autoScrollDelay = null;
@@ -469,8 +497,9 @@ document.getElementById('closeLightbox').addEventListener('click',closeLightbox)
 
 
 <script>
-(() => {
-  const track = document.getElementById('momentsTrack');
+document.querySelectorAll('[data-album]').forEach(album => {
+  const track = album.querySelector('.moments-track');
+  const counter = album.closest('details').querySelector('.album-count');
   const slides = [...track.querySelectorAll('.photo')];
   let current = 0;
 
@@ -479,16 +508,17 @@ document.getElementById('closeLightbox').addEventListener('click',closeLightbox)
     slides.forEach((slide, index) => {
       slide.tabIndex = index === current ? 0 : -1;
     });
+    counter.textContent = (current + 1) + ' / ' + slides.length;
     track.style.transform =
       `translateX(-${current * 100}%)`;
   }
 
   showSlide(0);
 
-  document.getElementById('momentsPrev')
+  album.querySelector('.moments-prev')
     .addEventListener('click', () => showSlide(current - 1));
 
-  document.getElementById('momentsNext')
+  album.querySelector('.moments-next')
     .addEventListener('click', () => showSlide(current + 1));
 
   let startX = 0;
@@ -503,7 +533,7 @@ document.getElementById('closeLightbox').addEventListener('click',closeLightbox)
       showSlide(current + (diff < 0 ? 1 : -1));
     }
   }, { passive: true });
-})();
+});
 </script>
 </body>
 </html>
